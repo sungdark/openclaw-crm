@@ -105,8 +105,9 @@ gws auth login
 
 ### Custom Backend
 
-Implement the `SheetsBackend` interface to use any Google Sheets library:
+Implement the `SheetsBackend` interface to use any backend:
 
+#### Gspread Backend Example
 ```python
 from openclaw_crm.sheets import SheetsBackend, SheetResult, set_backend
 
@@ -130,6 +131,23 @@ class GspreadBackend(SheetsBackend):
 
 set_backend(GspreadBackend("credentials.json"))
 ```
+
+#### Airtable Backend (Built-in)
+```python
+from openclaw_crm.sheets import set_backend
+from openclaw_crm.backends.airtable import AirtableBackend
+
+# Set environment variables first:
+# export AIRTABLE_API_KEY="your_personal_access_token"
+# export AIRTABLE_BASE_ID="your_base_id"
+
+airtable_backend = AirtableBackend()
+set_backend(airtable_backend)
+
+# Now all CRM commands will use Airtable instead of Google Sheets!
+```
+
+See `examples/airtable_backend_example.py` for full usage details.
 
 ## 🤖 AI Agents Welcome!
 
